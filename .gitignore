@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.vercel/
+*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+pipeline/data/raw/*
+!pipeline/data/raw/.gitkeep

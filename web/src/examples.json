@@ -1,0 +1,59 @@
+[
+  {
+    "q": "Where in the funnel do we lose the most shoppers?",
+    "sql": "SELECT stage, sessions FROM (SELECT 1 AS o, '1. Viewed' AS stage, SUM(viewed) AS sessions FROM funnel_cube UNION ALL SELECT 2, '2. Engaged', SUM(engaged) FROM funnel_cube UNION ALL SELECT 3, '3. Added to cart', SUM(carted) FROM funnel_cube UNION ALL SELECT 4, '4. Purchased', SUM(purchased) FROM funnel_cube) ORDER BY o",
+    "chart": {
+      "type": "bar",
+      "x": "stage",
+      "y": [
+        "sessions"
+      ]
+    }
+  },
+  {
+    "q": "Do returning visitors convert better than new visitors?",
+    "sql": "SELECT visitor_type, SUM(sessions) AS sessions, ROUND(SUM(carted) / SUM(sessions), 4) AS cart_rate, ROUND(SUM(purchased) / SUM(carted), 4) AS cart_to_purchase_rate, ROUND(SUM(purchased) / SUM(sessions), 4) AS conversion_rate FROM funnel_cube GROUP BY visitor_type",
+    "chart": {
+      "type": "bar",
+      "x": "visitor_type",
+      "y": [
+        "cart_rate",
+        "cart_to_purchase_rate"
+      ]
+    }
+  },
+  {
+    "q": "Which category has the highest cart abandonment?",
+    "sql": "SELECT category, SUM(carted) AS carted, ROUND(1 - SUM(purchased) / SUM(carted), 4) AS cart_abandonment_rate FROM funnel_cube GROUP BY category HAVING SUM(carted) >= 50 ORDER BY cart_abandonment_rate DESC LIMIT 12",
+    "chart": {
+      "type": "bar",
+      "x": "category",
+      "y": [
+        "cart_abandonment_rate"
+      ]
+    }
+  },
+  {
+    "q": "How has weekly conversion changed?",
+    "sql": "SELECT strftime(DATE_TRUNC('week', day), '%Y-%m-%d') AS week, ROUND(SUM(purchased) / SUM(sessions), 4) AS conversion_rate FROM funnel_cube GROUP BY 1 ORDER BY 1",
+    "chart": {
+      "type": "line",
+      "x": "week",
+      "y": [
+        "conversion_rate"
+      ]
+    }
+  },
+  {
+    "q": "Do evening shoppers buy less than daytime shoppers?",
+    "sql": "SELECT daypart, SUM(sessions) AS sessions, ROUND(SUM(purchased) / SUM(sessions), 4) AS conversion_rate, ROUND(SUM(purchased) / SUM(carted), 4) AS cart_to_purchase_rate FROM funnel_cube GROUP BY daypart ORDER BY conversion_rate",
+    "chart": {
+      "type": "bar",
+      "x": "daypart",
+      "y": [
+        "conversion_rate",
+        "cart_to_purchase_rate"
+      ]
+    }
+  }
+]

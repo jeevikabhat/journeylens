@@ -1,0 +1,10 @@
+[project]
+name = "journeylens-pipeline"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["duckdb>=1.1", "pandas>=2.0", "pyarrow>=15", "numpy"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+# With uv (https://docs.astral.sh/uv/):  uv run build_data.py   |   uv run pytest -q
